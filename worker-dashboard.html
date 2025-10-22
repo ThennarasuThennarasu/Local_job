@@ -1,0 +1,239 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkNearU</title>
+
+     <link rel="stylesheet" href="./style.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="Employer-navbar">
+        <img src="logo.jpeg" alt="">
+
+        <a href="#"><i class="fa-solid fa-user"></i></a>
+
+         <div class="location-box">
+            <h1>Find Jobs Near You</h1>
+            
+            <input type="text" placeholder="Search  ">
+            <br>
+            
+            <button>Search</button>
+        </div>
+        </div>
+     <center>
+                    <div class="role-select" id="role-select" >
+                <h2>Select Your Role</h2>
+                <div class="role-container">
+                <div class="role-employer"  onclick="selectRole('Employer')">
+                    <img src="worker.jpeg" alt="Employer">
+                    <h3>Employer</h3>
+                    <p>I want to Post Local Jobs</p>
+
+                </div>
+                <div class="role-worker"  onclick="selectRole('Worker')">
+                    <img src="employer.jpeg" alt="Worker">
+                    <h3>Worker</h3>
+                    <p>I want To find Local Jobs</p>
+                </div>
+            </div>
+            </div>
+        </center>
+    
+        
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker Dashboard - Local Job</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f3f4f6;
+    }
+
+    .top-nav {
+      background-color: rgb(4, 83, 255);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      margin-right: 10px;
+    }
+
+    .logout-btn {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .dashboard-content {
+      padding: 30px;
+    }
+
+    .search-box {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box input {
+      width: 300px;
+      padding: 10px;
+      border-radius: 8px 0 0 8px;
+      border: 1px solid gray;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: rgb(4, 83, 255);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .job-list {
+      margin-top: 30px;
+    }
+
+    .job-card {
+      background-color: white;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .apply-btn {
+      background-color: green;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    @media screen and (max-width: 600px) {
+      .search-box input {
+        width: 70%;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+
+      .search-box button {
+        width: 70%;
+        border-radius: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-nav">
+    <div class="logo">
+      <img src="logo.jpeg" alt="logo">
+      <h2>Local Job - Worker</h2>
+    </div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </header>
+
+  <section class="dashboard-content">
+    <h1>Welcome, Worker 👷‍♂️</h1>
+
+    <div class="search-box">
+      <input type="text" id="searchJob" placeholder="Search your job (e.g. Painter, Plumber)">
+      <button onclick="searchJobs()">Search</button>
+    </div>
+
+    <h2>Available Local Jobs</h2>
+    <div class="job-list" id="workerJobList">
+      <p>No jobs found. Try searching!</p>
+    </div>
+    
+    <h2  style="text-align: right;,margin-right: 150px;">My Location</h2>
+  <div class="map-wrapper" style="text-align: right;">
+    <!-- change the "q=" or the src coordinates to your location -->
+    <iframe 
+      src="https://www.google.com/maps?q=13.0827,80.2707&z=14&output=embed" 
+      allowfullscreen 
+      loading="lazy"></iframe>
+  </div>
+  </section>
+
+  <script>
+    // Sample jobs (demo purpose)
+    const sampleJobs = [
+      { title: "Painter", location: "Chennai", wage: "700/day", desc: "Looking for a house painter urgently." },
+      { title: "Plumber", location: "Tambaram", wage: "600/day", desc: "Small pipe repair job." },
+      { title: "Electrician", location: "Velachery", wage: "800/day", desc: "Wiring maintenance for a shop." },
+      { title: "AC Mechanic", location: "Anna Nagar", wage: "900/day", desc: "AC service required for 2 split units." },
+      { title: "Carpenter", location: "Guindy", wage: "1000/day", desc: "Furniture fixing and installation work." }
+    ];
+
+    function searchJobs() {
+      const search = document.getElementById("searchJob").value.toLowerCase();
+      const list = document.getElementById("workerJobList");
+      list.innerHTML = "";
+
+      const filtered = sampleJobs.filter(job => job.title.toLowerCase().includes(search));
+
+      if (filtered.length === 0) {
+        list.innerHTML = "<p>No jobs found for your search.</p>";
+      } else {
+        filtered.forEach(job => {
+          const jobCard = document.createElement("div");
+          jobCard.classList.add("job-card");
+          jobCard.innerHTML = `
+            <h3>${job.title}</h3>
+            <p><b>Location:</b> ${job.location}</p>
+            <p><b>Wage:</b> ${job.wage}</p>
+            <p>${job.desc}</p>
+            <button class="apply-btn" onclick="applyJob('${job.title}')">Apply</button>
+          `;
+          list.appendChild(jobCard);
+        });
+      }
+    }
+
+    function applyJob(title) {
+      alert("✅ You have successfully applied for: " + title);
+    }
+
+    function logout() {
+      alert("You are logged out!");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Local Job</title>
+    <link rel="stylesheet" href="./style.css" type="text/css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <!-- <div class="navbar-btn">
+            <button>Log in</button>
+            <button>Sign up</button>
+        </div> -->
+
+        <div class="app-logo">
+            <img src="logo.jpeg" alt="logo">
+        </div>
+        <center>
+        <div class="login-content">
+            <h1>Unlock Your local <br> Opportunities</h1>
+        </div>
+        </center>
+
+        <div class="login-welcome">
+            <p>Welcome! Sign in or create Log in account</p>
+        </div>
+
+        <div class="login-form">
+            <!-- Phone Input Section -->
+            <form onsubmit="event.preventDefault(); sendOTP();">
+                <input placeholder="Phone Number" type="tel" id="phone" maxlength="10">
+                <br>
+                <button type="submit">Continue</button>
+                <br>
+                <a href="#">Don't have your account? Sign up</a>
+            </form>
+
+            <!-- OTP Section -->
+            <div class="otp-section" id="otp-section" style="display:none;">
+                <input type="number" placeholder="Enter OTP" id="otp">
+                <button onclick="verifyOTP()">Verify OTP</button>
+            </div>
+
+            <!-- Role Selection Section -->
+
+
+        </div>
+        <center>
+            <div class="role-select" id="role-select" style="display:none; margin-top:20px;">
+                <h2>Select Your Role</h2>
+                <div class="role-container">
+                    <div class="role-employer" onclick="selectRole('Employer')">
+                        <img src="worker.jpeg" alt="Employer">
+                        <h3>Employer</h3>
+                        <p>I want to Post Local Jobs</p>
+
+                    </div>
+                    <div class="role-worker" onclick="selectRole('Worker')">
+                        <img src="employer.jpeg" alt="Worker">
+                        <h3>Worker</h3>
+                        <p>I want To find Local Jobs</p>
+                    </div>
+                </div>
+            </div>
+        </center>
+    </header>
+
+    <script>
+        let generatedOTP = "";
+
+        function sendOTP() {
+            const phone = document.getElementById('phone').value;
+
+            if (phone.length !== 10) {
+                alert("Please enter a valid 10-digit phone number");
+                return;
+            }
+
+            // Generate dummy OTP
+            generatedOTP = Math.floor(1000 + Math.random() * 9000).toString();
+            alert("OTP sent to " + phone + ": " + generatedOTP);
+
+            // Hide phone input & show OTP input
+            document.querySelector("form").style.display = "none";
+            document.getElementById("otp-section").style.display = "grid";
+        }
+
+        function verifyOTP() {
+            const otp = document.getElementById('otp').value;
+
+            if (otp === "") {
+                alert("Please enter OTP");
+                return;
+            }
+
+            if (otp === generatedOTP) {
+                alert("OTP verified ✅");
+
+                // Hide OTP Section
+                document.getElementById("otp-section").style.display = "none";
+
+                // Show Role Selection Section
+                document.getElementById("role-select").style.display = "block";
+            } else {
+                alert("Invalid OTP ❌ Try Again");
+            }
+        }
+
+        function selectRole(role) {
+            alert("You selected: " + role + " ✅");
+
+            // Redirect based on role
+            if (role === "Employer") {
+                window.location.href = "employer-dashboard.html";
+            } else {
+                window.location.href = "worker-dashboard.html";
+            }
+        }
+    </script>
+</body>
+
+</html>

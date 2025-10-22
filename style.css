@@ -1,0 +1,252 @@
+body{
+    background-image: url(https://static.vecteezy.com/system/resources/previews/005/950/142/non_2x/construction-worker-silhouette-at-work-background-vector.jpg);
+}
+
+.navbar-btn {
+    margin-left: 70%;
+    margin-top: 20px;
+}
+
+.navbar-btn button {
+    margin-left: 50px;
+    width: 100px;
+    height: 40px;
+    border-radius: 10px;
+    border: 2px solid black;
+}
+
+
+
+
+
+.login-welcome p{
+    color: white;
+}
+
+.app-logo img {
+    height: auto;
+    width: 350px;
+
+}
+
+.app-logo {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+
+}
+
+.login-content h1 {
+
+    font-size: 60px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: white;
+
+
+}
+
+.login-content {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+
+
+}
+
+.login-welcome {
+    text-align: center;
+}
+
+.login-form {
+    justify-content: center;
+    align-items: center;
+    display: grid;
+    margin-top: 50px;
+}
+
+.login-form form input {
+    width: 250px;
+    height: 37px;
+    border-radius: 30px;
+    border: 2px solid black;
+    padding-left: 18px;
+}
+
+.login-form form input:hover{
+    border: 2px solid rgb(18, 119, 227);
+}
+
+.login-form form button {
+    width: 280px;
+    height: 40px;
+    border-radius: 30px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding-left: 18px;
+    margin-top: 10px;
+    background-color: rgb(4, 83, 255);
+    margin-bottom: 15px;
+
+}
+
+.login-form form a {
+    margin-left: 30px;
+    color: white;
+
+}
+
+.otp-section {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.otp-section input {
+    width: 250px;
+    height: 37px;
+    border-radius: 30px;
+    border: 2px solid black;
+    padding-left: 18px;
+
+}
+
+.otp-section button {
+    width: 280px;
+    height: 40px;
+    border-radius: 30px;
+    border: none;
+    color: white;
+    font-weight: bold;
+    margin-top: 10px;
+    background-color: rgb(4, 83, 255);
+}
+
+/* Role Select */
+
+.role-select h2 {
+    margin-bottom: 50px;
+    font-size: 30px;
+    color: white;
+}
+
+.role-container {
+    display: flex;
+    justify-content: center;
+}
+
+.role-employer img {
+    height: auto;
+    width: 170px;
+}
+
+.role-employer {
+    width: 250px;
+    height: 300px;
+    background-color: white;
+    box-shadow: 0px 0px 30px 10px gray;
+    border-radius: 20px;
+}
+
+.role-worker img {
+    height: auto;
+    width: 200px;
+    margin-top: 15px;
+}
+
+.role-worker {
+    width: 250px;
+    height: 300px;
+    background-color: white;
+    box-shadow: 0px 0px 30px 10px gray;
+    margin-left: 90px;
+    border-radius: 20px;
+}
+
+.role-worker h3 {
+    font-size: 30px;
+    margin-top: 30px;
+}
+
+
+.role-employer h3 {
+    font-size: 30px;
+    margin-top: 30px;
+}
+
+.role-worker:hover {
+    border: 3px solid rgb(29, 116, 255);
+}
+
+.role-employer:hover {
+    border: 3px solid rgb(29, 116, 255);
+}
+
+
+
+
+/* Employer HTML */
+
+.Employer-navbar {
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0px 5px 10px gray;
+
+}
+
+.Employer-navbar img {
+    margin-left: 100px;
+    height: auto;
+    width: 350px;
+
+
+}
+
+.Employer-navbar a {
+    margin-right: 100px;
+    margin-top: 20px;
+    font-size: 30px;
+}
+
+.location-box {
+    width: 80%;
+    height: 350px;
+    background-color: rgb(207, 206, 206);
+    border-radius: 30px;
+    margin: 50px 10%;
+}
+
+.location-box h1 {
+    padding-top: 10px;
+    margin-left: 30px;
+    font-size: 50px;
+}
+
+.location-box input {
+    width: 300px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1px solid rgb(103, 99, 99);
+    padding-left: 10px;
+    font-size: 15px;
+    margin-top: 20px;
+    margin-left: 30px;
+}
+
+.location-box button {
+    width: 130px;
+    height: 35px;
+    border-radius: 30px;
+    border: none;
+    background-color: rgb(34, 100, 214);
+    color: white;
+    font-weight: bold;
+    margin-top: 40px;
+    margin-left: 100px;
+
+}
+
+/* summa */
